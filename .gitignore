@@ -17,3 +17,7 @@ packages/
 
 ## Environment
 appsettings.Production.json
+
+## IDE / macOS
+.idea/
+.DS_Store
