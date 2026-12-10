@@ -1,0 +1,231 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\GITHUB\\worker_usmp_gesdepvol\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\service\\implementacion\\inscripcionworkerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\service\\implementacion\\inscripcionworkerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\service\\contrato\\iinscripcionworkerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\service\\contrato\\iinscripcionworkerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\repository\\implementacion\\inscripcionworkerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\repository\\implementacion\\inscripcionworkerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\repository\\contrato\\iinscripcionworkerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\repository\\contrato\\iinscripcionworkerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\jobs\\verificarinscripcionesjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\jobs\\verificarinscripcionesjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|d:\\github\\worker_usmp_gesdepvol\\worker.usmp.gesdepvol\\data\\gesdepvolworkerdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|Worker.Usmp.GesDepVol\\Worker.Usmp.GesDepVol.csproj|solutionrelative:worker.usmp.gesdepvol\\data\\gesdepvolworkerdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\appsettings.json",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\appsettings.json",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\appsettings.json",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-09-23T00:09:24.504Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\appsettings.Development.json",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\appsettings.Development.json",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-09-23T00:09:25.858Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Program.cs",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\Program.cs",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Program.cs",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:09:23.616Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "InscripcionWorkerService.cs",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Service\\Implementacion\\InscripcionWorkerService.cs",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\Service\\Implementacion\\InscripcionWorkerService.cs",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Service\\Implementacion\\InscripcionWorkerService.cs",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\Service\\Implementacion\\InscripcionWorkerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:08:20.586Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IInscripcionWorkerService.cs",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Service\\Contrato\\IInscripcionWorkerService.cs",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\Service\\Contrato\\IInscripcionWorkerService.cs",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Service\\Contrato\\IInscripcionWorkerService.cs",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\Service\\Contrato\\IInscripcionWorkerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:08:19.538Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "InscripcionWorkerRepository.cs",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Repository\\Implementacion\\InscripcionWorkerRepository.cs",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\Repository\\Implementacion\\InscripcionWorkerRepository.cs",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Repository\\Implementacion\\InscripcionWorkerRepository.cs",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\Repository\\Implementacion\\InscripcionWorkerRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:08:16.89Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IInscripcionWorkerRepository.cs",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Repository\\Contrato\\IInscripcionWorkerRepository.cs",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\Repository\\Contrato\\IInscripcionWorkerRepository.cs",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Repository\\Contrato\\IInscripcionWorkerRepository.cs",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\Repository\\Contrato\\IInscripcionWorkerRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:08:15.418Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{6324226f-61b6-4f28-92ee-18d4b5fe1e48}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "VerificarInscripcionesJob.cs",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Jobs\\VerificarInscripcionesJob.cs",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\Jobs\\VerificarInscripcionesJob.cs",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Jobs\\VerificarInscripcionesJob.cs",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\Jobs\\VerificarInscripcionesJob.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:08:10.237Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GesDepVolWorkerDbContext.cs",
+              "DocumentMoniker": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Data\\GesDepVolWorkerDbContext.cs",
+              "RelativeDocumentMoniker": "Worker.Usmp.GesDepVol\\Data\\GesDepVolWorkerDbContext.cs",
+              "ToolTip": "D:\\GITHUB\\worker_usmp_gesdepvol\\Worker.Usmp.GesDepVol\\Data\\GesDepVolWorkerDbContext.cs",
+              "RelativeToolTip": "Worker.Usmp.GesDepVol\\Data\\GesDepVolWorkerDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:08:07.945Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 105,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{f2e84780-2af1-11d1-a7fa-00a0c9110051}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{90243340-bd7a-11d0-93ef-00a0c90f2734}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0504ff91-9d61-11d0-a794-00a0c9110051}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{be4d7042-ba3f-11d2-840e-00c04f9902c1}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{605322a2-17ae-43f4-b60f-766556e46c87}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{28836128-fc2c-11d2-a433-00c04f72d18a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{ecb7191a-597b-41f5-9843-03a4cf275dde}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{4a18f9d0-b838-11d0-93eb-00a0c90f2734}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
