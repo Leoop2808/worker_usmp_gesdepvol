@@ -3,6 +3,8 @@
 Documento de contexto para Claude Code. Se lee automáticamente al abrir el proyecto.
 Ver también el CLAUDE.md del API (`D:\GITHUB\api_usmp_gesdepvol\CLAUDE.md`) para contexto completo del sistema.
 
+> **Estado del proyecto y próximos pasos:** `api_usmp_gesdepvol/docs/ESTADO_Y_ALCANCE.md` (fuente única para los 3 repos).
+
 ---
 
 ## Descripción
@@ -27,9 +29,13 @@ Worker background (.NET 8 Worker Service) con Hangfire para jobs recurrentes del
 {
   "ConnectionStrings": {
     "DefaultConnection": "Server=moanixx.database.windows.net; Database=bdleoqas; User Id=moanix; Password=<pwd>; TrustServerCertificate=True; Connection Timeout=30;"
-  }
+  },
+  "Email": { "FromName": "...", "FromAddress": "...", "SmtpHost": "smtp.office365.com", "SmtpPort": 587, "EnableSsl": true, "User": "...", "Password": "...", "BccAudit": "" },
+  "Notificaciones": { "IntervaloSegundos": 10, "Lote": 20, "MaxIntentos": 3 }
 }
 ```
+
+La cuenta SMTP vive **solo en el worker**: la API ya no envía correos.
 
 **Hangfire schema:** `HangFireGDV` — tablas aisladas en la misma BD, no interfieren con otras instancias Hangfire.
 
@@ -40,6 +46,21 @@ Worker background (.NET 8 Worker Service) con Hangfire para jobs recurrentes del
 | Job ID | Clase | Schedule | Descripción |
 |--------|-------|----------|-------------|
 | `gdv-verificar-inscripciones-vencidas` | `VerificarInscripcionesJob` | `Cron.Hourly` | Descalifica equipos con inscripción de campeonato vencida sin pagar |
+| — (BackgroundService) | `EnviarNotificacionesWorker` | cada `Notificaciones:IntervaloSegundos` (10 s) | Envía los correos encolados en `gdv_notificacion` |
+
+### `EnviarNotificacionesWorker` — único punto que envía correos del sistema
+- **Regla:** la API y los SPs **nunca envían correo**; solo encolan con `GDV_NOTIFICACION_REGISTRAR` (cod_tipo, destinatario, datos_json, fecha_expira).
+- El worker toma lotes con `GDV_NOTIFICACION_PENDIENTES_TOMAR` (READPAST, admite varias instancias), arma el HTML en `Notificaciones/EmailTemplates.cs` según `cod_tipo`, envía con `SmtpEmailSender` y reporta con `GDV_NOTIFICACION_RESULTADO`.
+- Estados: `PENDIENTE → PROCESANDO → ENVIADO`; si falla, vuelve a `PENDIENTE` con espera creciente hasta `MaxIntentos` → `ERROR`. Lo que vence antes de enviarse (`fecha_expira`, p.ej. un OTP) pasa a `EXPIRADO`. Tipo desconocido o datos inválidos → `ERROR` sin reintentos.
+- No es job de Hangfire porque Hangfire no baja de 1 minuto y el OTP debe llegar en segundos.
+- Script de BD: `api_usmp_gesdepvol/SQL/10_DDL_SP_GDV_NOTIFICACION.sql`.
+
+**Tipos soportados (`Common/Settings.cs → NotificacionTipos`):**
+| cod_tipo | datos_json | Quién lo encola |
+|---|---|---|
+| `RECUPERACION_CLAVE` | `{"codigo_otp":"123456","ttl_minutos":1440}` | API `EmailService.SolicitarRecuperacionClave` |
+
+**Agregar un tipo nuevo:** constante en `NotificacionTipos` (worker y API si la API lo encola) + `case` en `EmailTemplates.Renderizar` + método `Build*Html`.
 
 ### `VerificarInscripcionesJob`
 Llama al SP `GDV_CAMPEONATO_INSCRIPCION_VERIFICAR_VENCIDAS` que hace:
@@ -57,14 +78,21 @@ WHERE pagado = 0 AND descalificado = 0
 ```
 Worker.Usmp.GesDepVol/
   Program.cs                        # Entry point, registra jobs
+  Common/
+    Constants.cs
+    Settings.cs                     # EmailSettings, NotificacionesSettings, NotificacionTipos
   Jobs/
     VerificarInscripcionesJob.cs    # Job de inscripciones vencidas
+    EnviarNotificacionesWorker.cs   # BackgroundService que envía la cola de correos
+  Notificaciones/
+    EmailTemplates.cs               # Plantillas HTML por cod_tipo
+    SmtpEmailSender.cs              # IEmailSender (SMTP Office365)
   Service/
-    Contrato/IInscripcionWorkerService.cs
-    Implementacion/InscripcionWorkerService.cs
+    Contrato/IInscripcionWorkerService.cs, INotificacionWorkerService.cs
+    Implementacion/InscripcionWorkerService.cs, NotificacionWorkerService.cs
   Repository/
-    Contrato/IInscripcionWorkerRepository.cs
-    Implementacion/InscripcionWorkerRepository.cs
+    Contrato/IInscripcionWorkerRepository.cs, INotificacionWorkerRepository.cs
+    Implementacion/InscripcionWorkerRepository.cs, NotificacionWorkerRepository.cs
   Data/
     GesDepVolWorkerDbContext.cs     # DbContext compartido con la BD del API
 ```
@@ -82,4 +110,5 @@ sc start WorkerGDV
 
 ## Pendiente
 
-- **Notificaciones por email:** tabla `gdv_notificacion` aún no existe en BD. Cuando se diseñe, el worker tendrá un job adicional para enviar emails usando los registros de esa tabla (patrón: SP inserta en `gdv_notificacion`, worker lee y envía via SMTP Office365).
+- `SQL/10_DDL_SP_GDV_NOTIFICACION.sql` ya se ejecutó en `bdleoqas` (2026-12-10). Falta probar un envío real con la API y el worker corriendo. En una BD nueva hay que ejecutarlo antes de desplegar.
+- Nuevos tipos de notificación (vencimiento de pagos, inscripciones por vencer, nuevo evento) cuando se defina el alcance.

@@ -1,5 +1,7 @@
 using Hangfire;
 using Hangfire.SqlServer;
+using Worker.Usmp.GesDepVol.Common;
+using Worker.Usmp.GesDepVol.Notificaciones;
 using Microsoft.EntityFrameworkCore;
 using Worker.Usmp.GesDepVol.Data;
 using Worker.Usmp.GesDepVol.Jobs;
@@ -21,6 +23,14 @@ var host = Host.CreateDefaultBuilder(args)
         services.AddScoped<IInscripcionWorkerRepository, InscripcionWorkerRepository>();
         services.AddScoped<IInscripcionWorkerService,    InscripcionWorkerService>();
         services.AddScoped<VerificarInscripcionesJob>();
+
+        // Notificaciones por email: la API/SPs encolan en gdv_notificacion y este worker las envía.
+        services.Configure<EmailSettings>(hostContext.Configuration.GetSection("Email"));
+        services.Configure<NotificacionesSettings>(hostContext.Configuration.GetSection("Notificaciones"));
+        services.AddSingleton<IEmailSender, SmtpEmailSender>();
+        services.AddScoped<INotificacionWorkerRepository, NotificacionWorkerRepository>();
+        services.AddScoped<INotificacionWorkerService,    NotificacionWorkerService>();
+        services.AddHostedService<EnviarNotificacionesWorker>();
 
         services.AddHangfire(config =>
             config
