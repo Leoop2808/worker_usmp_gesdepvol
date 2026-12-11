@@ -46,6 +46,7 @@ La cuenta SMTP vive **solo en el worker**: la API ya no envía correos.
 | Job ID | Clase | Schedule | Descripción |
 |--------|-------|----------|-------------|
 | `gdv-verificar-inscripciones-vencidas` | `VerificarInscripcionesJob` | `Cron.Hourly` | Descalifica equipos con inscripción de campeonato vencida sin pagar |
+| `gdv-actualizar-pagos-vencidos` | `ActualizarPagosVencidosJob` | diario 00:05 (hora de Lima) | Fase 4: pasa a VENCIDO los cargos de jugadoras vencidos (`GDV_PAGO_VENCIDOS_ACTUALIZAR`) y encola el correo `PAGO_VENCIDO` |
 | — (BackgroundService) | `EnviarNotificacionesWorker` | cada `Notificaciones:IntervaloSegundos` (10 s) | Envía los correos encolados en `gdv_notificacion` |
 
 ### `EnviarNotificacionesWorker` — único punto que envía correos del sistema
@@ -83,16 +84,17 @@ Worker.Usmp.GesDepVol/
     Settings.cs                     # EmailSettings, NotificacionesSettings, NotificacionTipos
   Jobs/
     VerificarInscripcionesJob.cs    # Job de inscripciones vencidas
+    ActualizarPagosVencidosJob.cs   # Fase 4: cargos vencidos → VENCIDO + correo
     EnviarNotificacionesWorker.cs   # BackgroundService que envía la cola de correos
   Notificaciones/
     EmailTemplates.cs               # Plantillas HTML por cod_tipo
     SmtpEmailSender.cs              # IEmailSender (SMTP Office365)
   Service/
-    Contrato/IInscripcionWorkerService.cs, INotificacionWorkerService.cs
-    Implementacion/InscripcionWorkerService.cs, NotificacionWorkerService.cs
+    Contrato/IInscripcionWorkerService.cs, INotificacionWorkerService.cs, IPagoWorkerService.cs
+    Implementacion/InscripcionWorkerService.cs, NotificacionWorkerService.cs, PagoWorkerService.cs
   Repository/
-    Contrato/IInscripcionWorkerRepository.cs, INotificacionWorkerRepository.cs
-    Implementacion/InscripcionWorkerRepository.cs, NotificacionWorkerRepository.cs
+    Contrato/IInscripcionWorkerRepository.cs, INotificacionWorkerRepository.cs, IPagoWorkerRepository.cs
+    Implementacion/InscripcionWorkerRepository.cs, NotificacionWorkerRepository.cs, PagoWorkerRepository.cs
   Data/
     GesDepVolWorkerDbContext.cs     # DbContext compartido con la BD del API
 ```
