@@ -28,5 +28,7 @@ namespace Worker.Usmp.GesDepVol.Common
     public static class NotificacionTipos
     {
         public const string RECUPERACION_CLAVE = "RECUPERACION_CLAVE";
+        /// <summary>Fase 4: cargo de jugadora vencido (lo encola GDV_PAGO_VENCIDOS_ACTUALIZAR).</summary>
+        public const string PAGO_VENCIDO = "PAGO_VENCIDO";
     }
 }

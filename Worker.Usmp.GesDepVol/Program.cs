@@ -24,6 +24,11 @@ var host = Host.CreateDefaultBuilder(args)
         services.AddScoped<IInscripcionWorkerService,    InscripcionWorkerService>();
         services.AddScoped<VerificarInscripcionesJob>();
 
+        // Fase 4: cargos vencidos (estado VENCIDO + aviso por correo)
+        services.AddScoped<IPagoWorkerRepository, PagoWorkerRepository>();
+        services.AddScoped<IPagoWorkerService,    PagoWorkerService>();
+        services.AddScoped<ActualizarPagosVencidosJob>();
+
         // Notificaciones por email: la API/SPs encolan en gdv_notificacion y este worker las envía.
         services.Configure<EmailSettings>(hostContext.Configuration.GetSection("Email"));
         services.Configure<NotificacionesSettings>(hostContext.Configuration.GetSection("Notificaciones"));
@@ -61,6 +66,21 @@ using (var scope = host.Services.CreateScope())
         job => job.EjecutarAsync(),
         Cron.Hourly
     );
+
+    // Fase 4: cada día a las 00:05 (hora de Lima) los cargos vencidos pasan a VENCIDO y se avisa
+    recurringJobManager.AddOrUpdate<ActualizarPagosVencidosJob>(
+        "gdv-actualizar-pagos-vencidos",
+        job => job.EjecutarAsync(),
+        "5 0 * * *",
+        new RecurringJobOptions { TimeZone = LimaTimeZone() }
+    );
+}
+
+static TimeZoneInfo LimaTimeZone()
+{
+    // "SA Pacific Standard Time" en Windows (servicio), "America/Lima" en Linux/macOS
+    try { return TimeZoneInfo.FindSystemTimeZoneById("America/Lima"); }
+    catch { return TimeZoneInfo.FindSystemTimeZoneById("SA Pacific Standard Time"); }
 }
 
 host.Run();

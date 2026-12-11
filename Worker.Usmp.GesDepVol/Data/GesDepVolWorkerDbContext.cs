@@ -29,6 +29,17 @@ namespace Worker.Usmp.GesDepVol.Data
         }
 
         /// <summary>
+        /// Fase 4: pasa a VENCIDO los cargos de jugadoras PENDIENTES cuyo vencimiento ya pasó
+        /// y encola el aviso por correo (PAGO_VENCIDO). Devuelve cuántos cargos vencieron.
+        /// </summary>
+        public int PagosVencidosActualizar()
+        {
+            var param = new SqlParameter("@afectados", SqlDbType.Int) { Direction = ParameterDirection.Output };
+            Database.ExecuteSqlRaw("EXEC dbo.GDV_PAGO_VENCIDOS_ACTUALIZAR @afectados OUTPUT", param);
+            return param.Value is DBNull ? 0 : (int)param.Value;
+        }
+
+        /// <summary>
         /// Marca como EXPIRADO lo vencido y toma un lote de notificaciones pendientes
         /// (quedan en PROCESANDO hasta que se reporte el resultado).
         /// </summary>
