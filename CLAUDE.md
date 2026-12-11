@@ -112,5 +112,7 @@ sc start WorkerGDV
 
 ## Pendiente
 
+- Fase 6 (API `SQL/17_FASE6_MI_PERFIL.sql`): `GDV_NOTIFICACION_PENDIENTES_TOMAR` marca `OMITIDO` los correos de tipos opcionales que el destinatario desactivó en Mi perfil (no llegan al worker). Un tipo nuevo se registra también en `gdv_notificacion_tipo`.
+
 - `SQL/10_DDL_SP_GDV_NOTIFICACION.sql` ya se ejecutó en `bdleoqas` (2026-12-10). Falta probar un envío real con la API y el worker corriendo. En una BD nueva hay que ejecutarlo antes de desplegar.
 - Nuevos tipos de notificación (vencimiento de pagos, inscripciones por vencer, nuevo evento) cuando se defina el alcance.
